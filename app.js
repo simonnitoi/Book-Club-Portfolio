@@ -1,3 +1,11 @@
+const TAB_ICONS = {
+  knowledge: `<svg class="tab-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 4.5C5.5 4.5 7.8 5 10 6.3C12.2 5 14.5 4.5 16.5 4.5V14.8C14.5 14.8 12.2 15.3 10 16.5C7.8 15.3 5.5 14.8 3.5 14.8V4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 6.3V16.5" stroke="currentColor" stroke-width="1.4"/></svg>`,
+  application: `<svg class="tab-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.8L16 5.4V9.9C16 13.5 13.4 16.4 10 17.5C6.6 16.4 4 13.5 4 9.9V5.4L10 2.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 6.6V13.4M7.2 9.8H12.8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>`,
+  thinking: `<svg class="tab-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5V16.5M6.5 16.5H13.5M4.5 6.5H15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M4.5 6.5L2.8 11.2C3.3 12 4.3 12.4 5.3 12.4C6.3 12.4 7.2 12 7.7 11.2L6 6.5M14 6.5L12.3 11.2C12.8 12 13.7 12.4 14.7 12.4C15.7 12.4 16.7 12 17.2 11.2L15.5 6.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+  communication: `<svg class="tab-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 10C4.2 6.8 6.9 5.2 10 5.2C13.1 5.2 15.8 6.8 17.5 10C15.8 13.2 13.1 14.8 10 14.8C6.9 14.8 4.2 13.2 2.5 10Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.4" stroke="currentColor" stroke-width="1.4"/></svg>`,
+  reflection: `<svg class="tab-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8 4.2C13 4.4 9.7 6.4 7.3 9.7C5.8 11.8 5.1 14 4.8 16L4 17.2L5.3 16.4C7.3 16.1 9.5 15.4 11.6 13.9C14.9 11.5 16.9 8.2 17.1 5.4L15.8 4.2Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M5.2 16L13 8.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>`,
+};
+
 const ASSIGNMENTS = [
   {
     id: 'knowledge',
@@ -117,6 +125,7 @@ function renderTabs() {
 
     btn.innerHTML = `
       <span class="tab-head">
+        ${TAB_ICONS[item.id] || ''}
         <span class="tab-num">${item.number}</span>
         <span class="tab-label">${item.category}</span>
       </span>
