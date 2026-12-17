@@ -9,14 +9,10 @@ const ASSIGNMENTS = [
     summary:
       'Five biographical and historical connections linking McCarthyism, the 1952 Salem trip, HUAC testimony, the Great Depression, and censorship to The Crucible.',
     ready: true,
-    finalPdf: 'pdfs/knowledge-final.pdf',
+    finalPdf: 'KNOWLEDGE-Final.pdf',
     finalDownloadName: 'Simon-Nitoi-Knowledge-Final.pdf',
-    finalMeta: 'Final Copy · 2 pages (includes Works Cited)',
-    planningPdf: 'pdfs/knowledge-planning.pdf',
+    planningPdf: 'KNOWLEDGE-Planning.pdf',
     planningDownloadName: 'Simon-Nitoi-Knowledge-Planning.pdf',
-    planningMeta: 'Planning & Rough Work · 1 page',
-    fullPdf: 'pdfs/knowledge-full.pdf',
-    fullDownloadName: 'Simon-Nitoi-Knowledge-Complete.pdf',
   },
   {
     id: 'application',
@@ -28,14 +24,10 @@ const ASSIGNMENTS = [
     summary:
       'Written character sketch analyzing seven defining traits of John Proctor as a classic tragic hero, supported by textual evidence and MLA citation.',
     ready: true,
-    finalPdf: 'pdfs/application-final.pdf',
+    finalPdf: 'APPLICATION-Final.pdf',
     finalDownloadName: 'Simon-Nitoi-Application-Final.pdf',
-    finalMeta: 'Final Copy · 2 pages (includes Work Cited)',
-    planningPdf: 'pdfs/application-planning.pdf',
+    planningPdf: 'APPLICATION-Planning.pdf',
     planningDownloadName: 'Simon-Nitoi-Application-Planning.pdf',
-    planningMeta: 'Brainstorming & Planning · 1 page',
-    fullPdf: 'pdfs/application-full.pdf',
-    fullDownloadName: 'Simon-Nitoi-Application-Complete.pdf',
   },
   {
     id: 'thinking',
@@ -47,14 +39,10 @@ const ASSIGNMENTS = [
     summary:
       'Two-paragraph comparative analysis linking Arthur Miller’s play and Maurice Ogden’s poem as 1950s allegories warning against McCarthyist silence and complicity.',
     ready: true,
-    finalPdf: 'pdfs/thinking-final.pdf',
+    finalPdf: 'THINKING-Final.pdf',
     finalDownloadName: 'Simon-Nitoi-Thinking-Final.pdf',
-    finalMeta: 'Final Copy · 2 pages (includes Work Cited)',
-    planningPdf: 'pdfs/thinking-planning.pdf',
+    planningPdf: 'THINKING-Planning.pdf',
     planningDownloadName: 'Simon-Nitoi-Thinking-Planning.pdf',
-    planningMeta: 'Planning & Outline · 1 page',
-    fullPdf: 'pdfs/thinking-full.pdf',
-    fullDownloadName: 'Simon-Nitoi-Thinking-Complete.pdf',
   },
   {
     id: 'communication',
@@ -66,14 +54,10 @@ const ASSIGNMENTS = [
     summary:
       'Two opinion paragraphs examining Reverend Hale’s intellectual ego and Mary Warren’s psychological fragility through a psychoanalytical lens.',
     ready: true,
-    finalPdf: 'pdfs/communication-final.pdf',
+    finalPdf: 'COMMUNICATION-Final.pdf',
     finalDownloadName: 'Simon-Nitoi-Communication-Final.pdf',
-    finalMeta: 'Final Copy · 2 pages (includes Work Cited)',
-    planningPdf: 'pdfs/communication-planning.pdf',
+    planningPdf: 'COMMUNICATION-Planning.pdf',
     planningDownloadName: 'Simon-Nitoi-Communication-Planning.pdf',
-    planningMeta: 'Planning & Outline · 1 page',
-    fullPdf: 'pdfs/communication-full.pdf',
-    fullDownloadName: 'Simon-Nitoi-Communication-Complete.pdf',
   },
   {
     id: 'reflection',
@@ -85,19 +69,15 @@ const ASSIGNMENTS = [
     summary:
       'One-page double-spaced reflection examining how applying a critical lens deepened understanding of the creation of The Crucible, accompanied by a rough draft with visible edits.',
     ready: false,
-    // When ready, set ready: true and populate the paths below:
-    finalPdf: 'pdfs/reflection-final.pdf',
+    // When ready, drop REFLECTION-Final.pdf & REFLECTION-Planning.pdf into the folder and set ready: true
+    finalPdf: 'REFLECTION-Final.pdf',
     finalDownloadName: 'Simon-Nitoi-Reflection-Final.pdf',
-    finalMeta: 'Final Copy · 1 page double-spaced',
-    planningPdf: 'pdfs/reflection-planning.pdf',
+    planningPdf: 'REFLECTION-Planning.pdf',
     planningDownloadName: 'Simon-Nitoi-Reflection-Rough-Draft.pdf',
-    planningMeta: 'Rough Draft with Visible Edits',
-    fullPdf: 'pdfs/reflection-full.pdf',
-    fullDownloadName: 'Simon-Nitoi-Reflection-Complete.pdf',
   },
 ];
 
-const PDF_VIEW_PARAMS = '#toolbar=1&navpanes=0&view=FitH';
+const PDF_VIEW_PARAMS = '#toolbar=1&navpanes=0&zoom=75';
 
 const state = {
   activeId: ASSIGNMENTS[0].id,
@@ -120,13 +100,6 @@ const els = {
   viewerShell: document.getElementById('viewer-shell'),
   pdfFrame: document.getElementById('pdf-frame'),
   placeholderShell: document.getElementById('placeholder-shell'),
-  docStatus: document.getElementById('doc-status'),
-  btnDownloadFull: document.getElementById('btn-download-full'),
-  btnPrev: document.getElementById('btn-prev'),
-  btnNext: document.getElementById('btn-next'),
-  prevLabel: document.getElementById('prev-label'),
-  nextLabel: document.getElementById('next-label'),
-  footerLinks: document.getElementById('footer-direct-links'),
 };
 
 function renderTabs() {
@@ -152,17 +125,6 @@ function renderTabs() {
 
     btn.addEventListener('click', () => selectAssignment(item.id, { resetView: true, updateHash: true }));
     els.tablist.appendChild(btn);
-  });
-}
-
-function renderFooterLinks() {
-  els.footerLinks.innerHTML = '';
-  ASSIGNMENTS.filter((a) => a.ready).forEach((item) => {
-    const link = document.createElement('a');
-    link.href = item.finalPdf;
-    link.download = item.finalDownloadName;
-    link.textContent = `${item.category} PDF`;
-    els.footerLinks.appendChild(link);
   });
 }
 
@@ -216,12 +178,10 @@ function renderStage() {
     els.stageControls.hidden = false;
     els.viewerShell.hidden = false;
     els.placeholderShell.hidden = true;
-    els.btnDownloadFull.hidden = false;
 
     const isFinal = state.viewMode === 'final';
     const pdfPath = isFinal ? item.finalPdf : item.planningPdf;
     const downloadName = isFinal ? item.finalDownloadName : item.planningDownloadName;
-    const docMeta = isFinal ? item.finalMeta : item.planningMeta;
 
     els.btnViewFinal.classList.toggle('is-active', isFinal);
     els.btnViewFinal.setAttribute('aria-pressed', String(isFinal));
@@ -231,9 +191,6 @@ function renderStage() {
     els.btnOpenTab.href = pdfPath;
     els.btnDownload.href = pdfPath;
     els.btnDownload.download = downloadName;
-    els.btnDownloadFull.href = item.fullPdf;
-    els.btnDownloadFull.download = item.fullDownloadName;
-    els.docStatus.textContent = `Viewing: ${docMeta}`;
 
     const targetSrc = `${pdfPath}${PDF_VIEW_PARAMS}`;
     if (els.pdfFrame.dataset.loadedSrc !== targetSrc) {
@@ -250,19 +207,7 @@ function renderStage() {
     els.stageControls.hidden = true;
     els.viewerShell.hidden = true;
     els.placeholderShell.hidden = false;
-    els.btnDownloadFull.hidden = true;
-    els.docStatus.textContent = 'Status: Reflection draft in progress';
   }
-
-  // Previous / Next controls
-  const prevItem = idx > 0 ? ASSIGNMENTS[idx - 1] : null;
-  const nextItem = idx < ASSIGNMENTS.length - 1 ? ASSIGNMENTS[idx + 1] : null;
-
-  els.btnPrev.disabled = !prevItem;
-  els.prevLabel.textContent = prevItem ? prevItem.category : 'Start';
-
-  els.btnNext.disabled = !nextItem;
-  els.nextLabel.textContent = nextItem ? nextItem.category : 'End';
 }
 
 // Event Listeners
@@ -271,22 +216,6 @@ els.btnViewPlanning.addEventListener('click', () => setViewMode('planning'));
 
 els.pdfFrame.addEventListener('load', () => {
   els.viewerShell.classList.remove('is-loading');
-});
-
-els.btnPrev.addEventListener('click', () => {
-  const idx = getActiveIndex();
-  if (idx > 0) {
-    selectAssignment(ASSIGNMENTS[idx - 1].id, { resetView: true, updateHash: true });
-    document.getElementById('reading-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-});
-
-els.btnNext.addEventListener('click', () => {
-  const idx = getActiveIndex();
-  if (idx < ASSIGNMENTS.length - 1) {
-    selectAssignment(ASSIGNMENTS[idx + 1].id, { resetView: true, updateHash: true });
-    document.getElementById('reading-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
 });
 
 // Keyboard tab navigation when focused inside tablist
@@ -312,6 +241,5 @@ window.addEventListener('hashchange', () => {
 
 // Initialize
 renderTabs();
-renderFooterLinks();
 const initialHash = window.location.hash.replace(/^#/, '').toLowerCase();
 selectAssignment(initialHash || ASSIGNMENTS[0].id, { resetView: true, updateHash: false });

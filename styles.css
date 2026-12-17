@@ -527,75 +527,6 @@ body {
   line-height: 1.6;
 }
 
-/* Stage Footer */
-.stage-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 13px 26px;
-  border-top: 1px solid var(--border-hairline);
-  background-color: #faf8f4;
-  font-size: 12.5px;
-}
-
-.stage-footer-left {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.doc-status {
-  color: var(--ink-secondary);
-}
-
-.full-packet-link {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 500;
-  border-bottom: 1px solid transparent;
-  transition: border-color 150ms ease;
-}
-
-.full-packet-link:hover {
-  border-bottom-color: var(--accent);
-}
-
-.full-packet-link[hidden] {
-  display: none;
-}
-
-.stage-nav-buttons {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.nav-step-btn {
-  appearance: none;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  padding: 6px 12px;
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ink-primary);
-  cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.nav-step-btn:hover:not(:disabled) {
-  background-color: var(--bg-subtle);
-  border-color: var(--border-strong);
-}
-
-.nav-step-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
 /* Site Footer */
 .site-footer {
   margin-top: auto;
@@ -607,32 +538,14 @@ body {
 .footer-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
+  justify-content: center;
+  text-align: center;
   font-size: 12.5px;
   color: var(--ink-muted);
 }
 
 .footer-colophon {
   margin: 0;
-}
-
-.footer-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.footer-links a {
-  color: var(--ink-secondary);
-  text-decoration: none;
-  transition: color 150ms ease;
-}
-
-.footer-links a:hover {
-  color: var(--accent);
 }
 
 /* Responsive Adjustments */
@@ -691,16 +604,5 @@ body {
   .viewer-shell {
     height: 70vh;
     min-height: 480px;
-  }
-
-  .stage-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 14px 18px;
-  }
-
-  .stage-nav-buttons {
-    width: 100%;
-    justify-content: space-between;
   }
 }
