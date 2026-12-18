@@ -8,126 +8,528 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="grain-overlay" aria-hidden="true"></div>
-  <div class="top-rule" aria-hidden="true"></div>
+  <a class="skip-link" href="#folio-content">Skip to essay</a>
 
-  <header class="masthead">
-    <div class="masthead-art" aria-hidden="true"></div>
-    <div class="masthead-scrim" aria-hidden="true"></div>
-
-    <div class="container masthead-inner">
-      <div class="masthead-title">
-        <p class="eyebrow">
-          <span class="eyebrow-diamond" aria-hidden="true">&#9670;</span>
-          ENG 4U1 &middot; Literary Lens Book Club Portfolio
-        </p>
-        <h1><em>The Crucible</em> <span class="author-byline">by Arthur Miller</span></h1>
-        <div class="masthead-meta-row">
-          <span class="student-name">Simon Nitoi</span>
-          <span class="meta-divider" aria-hidden="true"></span>
-          <span class="portfolio-subtitle">Book Club Portfolio &middot; ENG 4U1</span>
-        </div>
+  <header class="cover">
+    <div class="cover-inner">
+      <div class="cover-primary">
+        <p class="cover-kicker">Literary Lens Book Club Portfolio</p>
+        <h1 class="cover-title">The Crucible</h1>
+        <p class="cover-playwright">A play by Arthur Miller</p>
       </div>
+
+      <dl class="cover-ledger" aria-label="Portfolio details">
+        <div class="ledger-row">
+          <dt>Student</dt>
+          <dd>Simon Nitoi</dd>
+        </div>
+        <div class="ledger-row">
+          <dt>Course</dt>
+          <dd>ENG 4U1</dd>
+        </div>
+        <div class="ledger-row">
+          <dt>Teacher</dt>
+          <dd>Ms. Costa</dd>
+        </div>
+        <div class="ledger-row">
+          <dt>Date</dt>
+          <dd>December 17, 2026</dd>
+        </div>
+      </dl>
     </div>
   </header>
 
-  <nav class="tab-bar-wrap" aria-label="Portfolio Sections">
-    <div class="container">
-      <div class="tab-bar" role="tablist" id="section-tablist">
-        <!-- Tabs rendered from app.js -->
+  <div class="workspace">
+    <aside class="folio-rail" aria-label="Portfolio sections">
+      <p class="rail-heading" id="contents-heading">Contents</p>
+      <nav class="rail-nav" role="tablist" aria-labelledby="contents-heading" id="section-tablist">
+        <button
+          type="button"
+          class="rail-item is-active"
+          role="tab"
+          id="tab-knowledge"
+          aria-selected="true"
+          aria-controls="panel-knowledge"
+          data-section="knowledge"
+        >
+          <span class="rail-category">Knowledge</span>
+          <span class="rail-lens">New Historicism</span>
+        </button>
+
+        <button
+          type="button"
+          class="rail-item"
+          role="tab"
+          id="tab-application"
+          aria-selected="false"
+          aria-controls="panel-application"
+          data-section="application"
+          tabindex="-1"
+        >
+          <span class="rail-category">Application</span>
+          <span class="rail-lens">Archetypal Criticism</span>
+        </button>
+
+        <button
+          type="button"
+          class="rail-item"
+          role="tab"
+          id="tab-thinking"
+          aria-selected="false"
+          aria-controls="panel-thinking"
+          data-section="thinking"
+          tabindex="-1"
+        >
+          <span class="rail-category">Thinking</span>
+          <span class="rail-lens">New Historicism</span>
+        </button>
+
+        <button
+          type="button"
+          class="rail-item"
+          role="tab"
+          id="tab-communication"
+          aria-selected="false"
+          aria-controls="panel-communication"
+          data-section="communication"
+          tabindex="-1"
+        >
+          <span class="rail-category">Communication</span>
+          <span class="rail-lens">Psychoanalytical</span>
+        </button>
+
+        <button
+          type="button"
+          class="rail-item"
+          role="tab"
+          id="tab-reflection"
+          aria-selected="false"
+          aria-controls="panel-reflection"
+          data-section="reflection"
+          tabindex="-1"
+        >
+          <span class="rail-category">Final Reflection</span>
+          <span class="rail-lens">New Historicism</span>
+        </button>
+      </nav>
+
+      <div class="edition-note">
+        <p class="edition-label">Primary text</p>
+        <p class="edition-copy">
+          Arthur Miller, <cite>The Crucible</cite>. Perma-Bound Books, 1953.
+        </p>
       </div>
-    </div>
-  </nav>
+    </aside>
 
-  <main class="main-content">
-    <div class="container">
-      <section class="stage-card" id="reading-stage" aria-live="polite">
-        <div class="stage-gild-line" aria-hidden="true"></div>
-
-        <div class="stage-header">
-          <div class="stage-info">
-            <div class="stage-badges">
-              <span class="category-tag" id="stage-category">01 &middot; Knowledge</span>
-              <span class="lens-badge" id="stage-lens">Lens: New Historicism</span>
-            </div>
-            <h2 class="stage-title" id="stage-title">Arthur Miller: Five New Historicist Connections</h2>
-            <p class="stage-summary" id="stage-summary"></p>
+    <main class="folio-stage" id="folio-content">
+      <!-- 1. KNOWLEDGE -->
+      <article
+        class="folio-sheet is-active"
+        id="panel-knowledge"
+        role="tabpanel"
+        aria-labelledby="tab-knowledge"
+        data-section="knowledge"
+      >
+        <header class="sheet-header">
+          <div class="sheet-meta">
+            <span class="meta-category">Knowledge</span>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <span class="meta-lens">New Historicism</span>
           </div>
-
-          <div class="stage-controls" id="stage-controls">
-            <div class="segmented-control" role="group" aria-label="Document version">
-              <button type="button" class="segment-btn is-active" id="btn-view-final" data-view="final" aria-pressed="true">
-                Final Copy
-              </button>
-              <button type="button" class="segment-btn" id="btn-view-planning" data-view="planning" aria-pressed="false">
-                Planning &amp; Rough Work
-              </button>
-            </div>
-
-            <div class="action-buttons">
-              <a class="btn btn-secondary" id="btn-open-tab" href="#" target="_blank" rel="noopener noreferrer">
-                <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M11.5 3.5H16.5V8.5M16.5 3.5L9.5 10.5M14.5 11.5V15.5C14.5 16.0523 14.0523 16.5 13.5 16.5H4.5C3.94772 16.5 3.5 16.0523 3.5 15.5V6.5C3.5 5.94772 3.94772 5.5 4.5 5.5H8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>Open Tab</span>
-              </a>
-              <a class="btn btn-primary" id="btn-download" href="#" download>
-                <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>Download PDF</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="viewer-shell" id="viewer-shell">
-          <div class="viewer-loading" id="viewer-loading" aria-hidden="true">
-            <span class="loading-dot"></span>
-            <span>Loading document&hellip;</span>
-          </div>
-          <iframe
-            id="pdf-frame"
-            class="pdf-frame"
-            title="Assignment PDF Viewer"
-            loading="eager"
-          ></iframe>
-        </div>
-
-        <div class="placeholder-shell" id="placeholder-shell" hidden>
-          <div class="placeholder-inner">
-            <div class="placeholder-emblem" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <path d="M23.5 6.5C19.5 6.8 14.8 9.6 11.4 14.2C9.2 17.2 8.2 20.4 7.8 23.2L6.5 25.5L8.8 24.2C11.6 23.8 14.8 22.8 17.8 20.6C22.4 17.2 25.2 12.5 25.5 8.5L23.5 6.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-                <path d="M8.5 23.5L19.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-                <path d="M12.5 19.5H17.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          <h2 class="sheet-title"><cite>The Crucible</cite> New Historicism Connections to Arthur Miller</h2>
+          <div class="sheet-actions">
+            <a class="action-btn action-open" href="KNOWLEDGE-Final.pdf" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M11.5 3.5H16.5V8.5M16.5 3.5L9.5 10.5M14.5 11.5V15.5C14.5 16.0523 14.0523 16.5 13.5 16.5H4.5C3.94772 16.5 3.5 16.0523 3.5 15.5V6.5C3.5 5.94772 3.94772 5.5 4.5 5.5H8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-            </div>
-            <p class="placeholder-status">Finalizing Draft</p>
-            <h3 class="placeholder-heading">Final Reflection: Connecting the Lens</h3>
-            <p class="placeholder-copy">
-              The one-page double-spaced critical lens reflection and annotated rough draft will be added here shortly.
+              <span>Open PDF in new window</span>
+            </a>
+            <a class="action-btn action-download" href="KNOWLEDGE-Final.pdf" download="Simon-Nitoi-Knowledge-Final.pdf">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Download PDF</span>
+            </a>
+          </div>
+        </header>
+
+        <div class="sheet-body">
+          <ol class="essay-list">
+            <li class="essay-list-item">
+              <h3>McCarthyism and the Second Red Scare</h3>
+              <p>
+                Miller wrote <em>The Crucible</em> during the second red scare (1947-1954) when Senator McCarthy’s anti-communist investigations ruined careers on the basis of suspicion and rumour (“How Does <em>The Crucible</em> Relate”). Miller described his play as “an act of desperation” triggered by the “paralysis” of nervous liberals (Miller, “Why I Wrote”). In the play, Miller directly connects Salem’s theocracy to 1950s America, where political opposition is branded “diabolical malevolence” (Miller, <em>The Crucible</em>, 32).
+              </p>
+            </li>
+
+            <li class="essay-list-item">
+              <h3>Salem Excursion</h3>
+              <p>
+                In 1952, Arthur Miller travelled to Salem to study the original 1692 court transcripts and Charles W. Upham’s historical account (Miller, “Why I Wrote”). He recognized that Salem’s admission of unprovable “spectral evidence” mirrors Cold War loyalty hearings, where authorities police private thoughts and secret allegiances instead of verifiable actions. This realization is what brought about Miller’s idea to use the play as a criticism of anti-communist institutions.
+              </p>
+            </li>
+
+            <li class="essay-list-item">
+              <h3>HUAC and Refusing to Name Names</h3>
+              <p>
+                Miller was summoned to the House Un-American Activities Committee in 1956, where he was convicted of contempt due to his refusal to name other writers from an earlier meeting he had with them. This refusal to name names mirrors John Proctor’s same refusal in Act 4 when he refused to implicate other citizens before tearing up his confession.
+              </p>
+            </li>
+
+            <li class="essay-list-item">
+              <h3>The Great Depression and Material Greed</h3>
+              <p>
+                Miller grew up during the Great Depression, which bankrupted his father’s manufacturing business and revealed to him “the insecurity of modern existence” (“Arthur Miller”). Through the New Historicist lens, this socioeconomic awareness explains why he portrays an element of material greed in the play. This is evident with things like Thomas Putnam’s desire for land and Reverend Parris’s fixation on salary.
+              </p>
+            </li>
+
+            <li class="essay-list-item">
+              <h3>Censorship and a Flawed Protagonist</h3>
+              <p>
+                Before <em>The Crucible</em> premiered, Miller’s works were already boycotted and banned amidst anti-communist paranoia, which left him to grapple with guilt over intellectual silence (Miller, “Why I Wrote”). He somewhat identifies with John Proctor standing up to the institution despite his guilt and censorship.
+              </p>
+            </li>
+          </ol>
+
+          <section class="works-cited" aria-label="Works Cited">
+            <h3>Works Cited</h3>
+            <ul class="citation-list">
+              <li>
+                “How does The Crucible relate to McCarthyism?” <em>Britannica</em>,
+                <a href="https://www.britannica.com/question/How-does-The-Crucible-relate-to-McCarthyism" target="_blank" rel="noopener noreferrer">https://www.britannica.com/question/How-does-The-Crucible-relate-to-McCarthyism</a>.
+                Accessed 14 December 2026.
+              </li>
+              <li>
+                Martin, Roland. “Arthur Miller | Biography, Plays, Books, The Crucible, Marilyn Monroe, &amp; Facts.” <em>Britannica</em>,
+                <a href="https://www.britannica.com/biography/Arthur-Miller-American-playwright" target="_blank" rel="noopener noreferrer">https://www.britannica.com/biography/Arthur-Miller-American-playwright</a>.
+                Accessed 14 December 2026.
+              </li>
+              <li>
+                Miller, Arthur. <em>The Crucible</em>. Perma-Bound Books, 1953.
+              </li>
+              <li>
+                Miller, Arthur. “Why I Wrote “The Crucible,” by Arthur Miller.” <em>The New Yorker</em>, The New Yorker, 21 October 1996,
+                <a href="https://www.newyorker.com/magazine/1996/10/21/why-i-wrote-the-crucible" target="_blank" rel="noopener noreferrer">https://www.newyorker.com/magazine/1996/10/21/why-i-wrote-the-crucible</a>.
+                Accessed 14 December 2026.
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <nav class="sheet-pager" aria-label="Section navigation">
+          <span></span>
+          <button type="button" class="pager-btn pager-next" data-goto="application">
+            <span class="pager-dir">Next section</span>
+            <span class="pager-name">Application: Archetypal Sketch of John Proctor</span>
+          </button>
+        </nav>
+      </article>
+
+      <!-- 2. APPLICATION -->
+      <article
+        class="folio-sheet"
+        id="panel-application"
+        role="tabpanel"
+        aria-labelledby="tab-application"
+        data-section="application"
+        hidden
+      >
+        <header class="sheet-header">
+          <div class="sheet-meta">
+            <span class="meta-category">Application</span>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <span class="meta-lens">Archetypal Criticism</span>
+          </div>
+          <h2 class="sheet-title"><cite>The Crucible</cite> Archetypal Sketch of John Proctor</h2>
+          <div class="sheet-actions">
+            <a class="action-btn action-open" href="APPLICATION-Final.pdf" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M11.5 3.5H16.5V8.5M16.5 3.5L9.5 10.5M14.5 11.5V15.5C14.5 16.0523 14.0523 16.5 13.5 16.5H4.5C3.94772 16.5 3.5 16.0523 3.5 15.5V6.5C3.5 5.94772 3.94772 5.5 4.5 5.5H8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Open PDF in new window</span>
+            </a>
+            <a class="action-btn action-download" href="APPLICATION-Final.pdf" download="Simon-Nitoi-Application-Final.pdf">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Download PDF</span>
+            </a>
+          </div>
+        </header>
+
+        <div class="sheet-body">
+          <p class="essay-lead">
+            Through the archetypal lens, John Proctor represents a classic tragic hero. He is a respected character whose moral flaw triggers an ordeal which culminates in redemption at the cost of his life.
+          </p>
+
+          <ol class="essay-list">
+            <li class="essay-list-item">
+              <h3>Guilt-ridden</h3>
+              <p>
+                His sin sends him into an internal world of guilt, shame, and self-loathing. This is most clear when he pleads with Elizabeth, saying how “Were [he] stone [he] would have cracked for shame” (Miller 62).
+              </p>
+            </li>
+
+            <li class="essay-list-item">
+              <h3>Courageous</h3>
+              <p>
+                Like the hero standing up to the evil villain, Proctor sets out determined to challenge the court alone if he has to, telling Elizabeth he “will fall like an ocean on [the] court!” (Miller 78).
+              </p>
+            </li>
+
+            <li class="essay-list-item">
+              <h3>Skeptical</h3>
+              <p>
+                As mass hysteria sets in, Proctor directly resists the delusion and sticks to his reasoning, telling Hale “The world is gone daft with this nonsense” (Miller 68).
+              </p>
+            </li>
+
+            <li class="essay-list-item">
+              <h3>Protective</h3>
+              <p>
+                Despite his past adultery, his care for his wife is evident based on his self-sacrificial quest. Determined to not let his mistakes harm Elizabeth, he exclaims “My wife will never die for me!” (Miller 80).
+              </p>
+            </li>
+
+            <li class="essay-list-item">
+              <h3>Flawed</h3>
+              <p>
+                True to the tragic hero archetype, Proctor has a crucial blunder about him which ultimately proves a grave flaw. In act 3, he painfully admits his affair with Abigail before the court by saying “I have known her, sir. I have known her” (Miller 110).
+              </p>
+            </li>
+
+            <li class="essay-list-item">
+              <h3>Short-tempered</h3>
+              <p>
+                Proctor’s passionate character frequently seeps through his social restraint. A clear example is how after officials arrive to arrest Elizabeth, he tears up the warrant and yells “Damn the deputy governor! Out of my house!” (Miller 77).
+              </p>
+            </li>
+
+            <li class="essay-list-item">
+              <h3>Independent</h3>
+              <p>
+                Proctor firmly opposes the rigid conformity of Salem and the town leadership. He frames himself as an outsider to corrupt authorities, stating “I like not the smell of this ‘authority’” (Miller 31).
+              </p>
+            </li>
+          </ol>
+
+          <section class="works-cited" aria-label="Work Cited">
+            <h3>Work Cited</h3>
+            <ul class="citation-list">
+              <li>Miller, Arthur. <em>The Crucible</em>. Perma-Bound Books, 1953.</li>
+            </ul>
+          </section>
+        </div>
+
+        <nav class="sheet-pager" aria-label="Section navigation">
+          <button type="button" class="pager-btn pager-prev" data-goto="knowledge">
+            <span class="pager-dir">Previous section</span>
+            <span class="pager-name">Knowledge: Arthur Miller Connections</span>
+          </button>
+          <button type="button" class="pager-btn pager-next" data-goto="thinking">
+            <span class="pager-dir">Next section</span>
+            <span class="pager-name">Thinking: The Crucible and The Hangman</span>
+          </button>
+        </nav>
+      </article>
+
+      <!-- 3. THINKING -->
+      <article
+        class="folio-sheet"
+        id="panel-thinking"
+        role="tabpanel"
+        aria-labelledby="tab-thinking"
+        data-section="thinking"
+        hidden
+      >
+        <header class="sheet-header">
+          <div class="sheet-meta">
+            <span class="meta-category">Thinking</span>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <span class="meta-lens">New Historicism</span>
+          </div>
+          <h2 class="sheet-title">Connecting <cite>The Crucible</cite> and <cite>The Hangman</cite> Through New Historicism</h2>
+          <div class="sheet-actions">
+            <a class="action-btn action-open" href="THINKING-Final.pdf" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M11.5 3.5H16.5V8.5M16.5 3.5L9.5 10.5M14.5 11.5V15.5C14.5 16.0523 14.0523 16.5 13.5 16.5H4.5C3.94772 16.5 3.5 16.0523 3.5 15.5V6.5C3.5 5.94772 3.94772 5.5 4.5 5.5H8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Open PDF in new window</span>
+            </a>
+            <a class="action-btn action-download" href="THINKING-Final.pdf" download="Simon-Nitoi-Thinking-Final.pdf">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Download PDF</span>
+            </a>
+          </div>
+        </header>
+
+        <div class="sheet-body">
+          <div class="essay-prose">
+            <p>
+              Through a New Historicist lens, <em>The Crucible</em> and <em>The Hangman</em> are direct cultural responses to early 1950s McCarthyism and the Second Red Scare. They reveal how political authorities weaponize fear to crush dissent and criticism. Miller and Ogden both lived through the period in time when HUAC pressured people to prove their loyalty to the country by naming alleged Communists. Instead of direct confrontation, they both use allegory to protest the political suppression of the period. In Ogden’s poem, the Hangman first executes “a man who came from another land,” and when a bystander protests, the Hangman asks “Do you hold… With him that’s meant for the gallows-tree?” (Ogden). Questioning the execution becomes proof of guilt. Miller dramatizes this same dynamic in <em>The Crucible</em> directly linking it to reality by saying “Political policy is equated with moral right, and opposition to it with diabolical malevolence” (Miller 34). In the courtroom, Danforth enforces this further when he warns Francis that “a person is either with this court or he must be counted against it, there be no road between” (Miller 94). Both texts reveal how 1950s loyalty politics turned disagreement into moral corruption, silencing critics under the guise of protecting America.
+            </p>
+
+            <p>
+              Both of the works also reflect their shared historical moment through condemning the bystander attitude which allowed blacklists and witch-hunts to escalate and cause harm. In <em>The Hangman</em>, the townspeople initially rationalize the hangings because the victims are outsiders, remaining quiet “Out of fear of his hangman’s cloak” (Ogden). As they retreat into silence, the scaffold grows, “Fed by the blood beneath the shoot,” until the Hangman comes after the narrator, saying “I did no more than you let me do” (Ogden). <em>The Crucible</em> portrays the same historical warning in Salem, where the trials began with vulnerable targets like Sarah Good, who “[sleeps] in ditches, and [is] so very old and poor” (Miller 57). Since no respected citizens interfere at first, the court balloons and escalates unchecked until Danforth is boasting that “near to four hundred” jailed (Miller 87). Proctor ignores this until it threatens his own home, realizing the cost of passivity, and condemning people “that quail to bring men out of ignorance, as I have quailed” (Miller 120). By focusing on the context that both texts were written in, the lens of New Historicism shows that they were both warnings of the cost of complacency for 1950s Americans.
             </p>
           </div>
-        </div>
-      </section>
-    </div>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-ornament" aria-hidden="true">
-        <span class="ornament-line"></span>
-        <span class="ornament-gem">&#9670;</span>
-        <span class="ornament-line"></span>
-      </div>
-      <p class="footer-colophon">
-        Simon Nitoi &middot; Book Club Portfolio &middot; ENG 4U1 &middot; <em>The Crucible</em> by Arthur Miller
-      </p>
+          <section class="works-cited" aria-label="Work Cited">
+            <h3>Work Cited</h3>
+            <ul class="citation-list">
+              <li>Miller, Arthur. <em>The Crucible</em>. Perma-Bound Books, 1953.</li>
+              <li>Ogden, Maurice. <em>The Hangman</em>. Facing History &amp; Ourselves. Last updated August 2, 2016.</li>
+            </ul>
+          </section>
+        </div>
+
+        <nav class="sheet-pager" aria-label="Section navigation">
+          <button type="button" class="pager-btn pager-prev" data-goto="application">
+            <span class="pager-dir">Previous section</span>
+            <span class="pager-name">Application: Archetypal Sketch of John Proctor</span>
+          </button>
+          <button type="button" class="pager-btn pager-next" data-goto="communication">
+            <span class="pager-dir">Next section</span>
+            <span class="pager-name">Communication: Reverend Hale &amp; Mary Warren</span>
+          </button>
+        </nav>
+      </article>
+
+      <!-- 4. COMMUNICATION -->
+      <article
+        class="folio-sheet"
+        id="panel-communication"
+        role="tabpanel"
+        aria-labelledby="tab-communication"
+        data-section="communication"
+        hidden
+      >
+        <header class="sheet-header">
+          <div class="sheet-meta">
+            <span class="meta-category">Communication</span>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <span class="meta-lens">Psychoanalytical</span>
+          </div>
+          <h2 class="sheet-title"><cite>The Crucible</cite> Opinion Paragraphs on Reverend John Hale and Mary Warren</h2>
+          <div class="sheet-actions">
+            <a class="action-btn action-open" href="COMMUNICATION-Final.pdf" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M11.5 3.5H16.5V8.5M16.5 3.5L9.5 10.5M14.5 11.5V15.5C14.5 16.0523 14.0523 16.5 13.5 16.5H4.5C3.94772 16.5 3.5 16.0523 3.5 15.5V6.5C3.5 5.94772 3.94772 5.5 4.5 5.5H8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Open PDF in new window</span>
+            </a>
+            <a class="action-btn action-download" href="COMMUNICATION-Final.pdf" download="Simon-Nitoi-Communication-Final.pdf">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Download PDF</span>
+            </a>
+          </div>
+        </header>
+
+        <div class="sheet-body">
+          <section class="essay-subsection">
+            <h3>Reverend John Hale</h3>
+            <p>
+              Although Hale conducts himself with good intentions throughout the story, I dislike him because his credulity and arrogance ultimately help ignite the witch trials. From a psychoanalytical lens, Hale’s intellectual ego is fueled not by wisdom, but by a psychological need for certainty which is satisfied through false books. Arriving with books “weighted with authority” (Miller 36), he shows his certainty in his studies by pridefully claiming that “The Devil is precise” (Miller 38). Since he is eager to validate his expertise, he takes Tituba’s terrorized confession and the theatrical outbursts of the other girls at face value, exclaiming “Glory to God! It is broken” (Miller 48). It takes until the town is already in chaos before Hale finally realizes his blunder, frantically yelling “There is blood on my head!” (Miller 131). Despite trying to do good, Hale’s critical incompetence and blind trust ultimately play a notable role in the instigation and carrying out of the witch trials.
+            </p>
+          </section>
+
+          <section class="essay-subsection">
+            <h3>Mary Warren</h3>
+            <p>
+              Mary Warren is a character I dislike because her psychological fragility makes her to be both a nuisance, and a lying coward when it is most important. Through the lens of psychoanalysis, Mary’s behaviour comes from deep insecurity and a longing for the validation of power. The cause of this is explained by her introduction as “a subservient, naive, lonely” (Miller 18), meaning she has very little power in the Salem society. Once she gets a taste of power and status from the court, she immediately overcompensates by neglecting her duties and boasting about it to Elizabeth, saying “I must go to Salem… I am an official of the court!” (Miller 52). Her self-importance and major part in the delusion of the witch trials, combined with her innocent presentation make her an irritating nuisance. What makes it worse is how quickly she collapses under pressure, even after outright admitting that the accusations were made up. Under the intimidation of Abigail and questioning of Danforth, Mary crumbles and deceitfully backstabs Proctor, shouting “You’re the Devil’s man!” (Miller 118). Although Mary is clearly frightened, the fragility and selfishness which lead her to sacrifice others through lies make her impossible to respect.
+            </p>
+          </section>
+
+          <section class="works-cited" aria-label="Work Cited">
+            <h3>Work Cited</h3>
+            <ul class="citation-list">
+              <li>Miller, Arthur. <em>The Crucible</em>. Perma-Bound Books, 1953.</li>
+            </ul>
+          </section>
+        </div>
+
+        <nav class="sheet-pager" aria-label="Section navigation">
+          <button type="button" class="pager-btn pager-prev" data-goto="thinking">
+            <span class="pager-dir">Previous section</span>
+            <span class="pager-name">Thinking: The Crucible and The Hangman</span>
+          </button>
+          <button type="button" class="pager-btn pager-next" data-goto="reflection">
+            <span class="pager-dir">Next section</span>
+            <span class="pager-name">Final Reflection: Connecting the Lens</span>
+          </button>
+        </nav>
+      </article>
+
+      <!-- 5. FINAL REFLECTION -->
+      <article
+        class="folio-sheet"
+        id="panel-reflection"
+        role="tabpanel"
+        aria-labelledby="tab-reflection"
+        data-section="reflection"
+        hidden
+      >
+        <header class="sheet-header">
+          <div class="sheet-meta">
+            <span class="meta-category">Final Reflection</span>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <span class="meta-lens">New Historicism</span>
+          </div>
+          <h2 class="sheet-title">Connecting <cite>The Crucible</cite> to New Historicism</h2>
+          <div class="sheet-actions">
+            <a class="action-btn action-open" href="REFLECTION-Final.pdf" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M11.5 3.5H16.5V8.5M16.5 3.5L9.5 10.5M14.5 11.5V15.5C14.5 16.0523 14.0523 16.5 13.5 16.5H4.5C3.94772 16.5 3.5 16.0523 3.5 15.5V6.5C3.5 5.94772 3.94772 5.5 4.5 5.5H8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Open PDF in new window</span>
+            </a>
+            <a class="action-btn action-download" href="REFLECTION-Final.pdf" download="Simon-Nitoi-Reflection-Final.pdf">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Download PDF</span>
+            </a>
+          </div>
+        </header>
+
+        <div class="sheet-body">
+          <div class="essay-prose">
+            <p>
+              Reading <em>The Crucible</em> through a New Historicist lens has greatly deepened my understanding of the political and cultural state of 1950s America. Instead of viewing the drama of the play as an isolated piece or an objective recollection, New Historicism reveals how Arthur Miller’s Cold War reality shaped his decisions around the play. This is a deliberate connection, evident by his “Note on the Historical Accuracy of This Play,” where he acknowledges that the play is not an academic retelling, but his own deliberately altered portrayal. Through the lens of New Historicism, his alterations are not flaws because the way he portrayed the Salem witch trials provides insight into the society of his time. His choice to embed monologue-style interludes takes the play from a passive piece of drama or historical reflection, and turns it into something of a political intervention. In his Act One commentary, Miller makes an explicit connection between the Puritan state of Salem and 1950s America, observing that “any man who is not reactionary in his views is open to the charge of alliance with the Red hell”. This is most evident when he warns that once “a political party is equated with moral right, and opposition to it with diabolical malevolence,” the government’s role shifts “from that of the arbiter to that of the scourge of God” (Miller 34). Overall, New Historicism has proven to me that <em>The Crucible</em> was engineered by Miller as an act of cultural resistance, proving how a text’s form and meaning are produced in direct relation to the author’s historical moment.
+            </p>
+          </div>
+
+          <section class="works-cited" aria-label="Work Cited">
+            <h3>Work Cited</h3>
+            <ul class="citation-list">
+              <li>Miller, Arthur. <em>The Crucible</em>. Perma-Bound Books, 1953.</li>
+            </ul>
+          </section>
+        </div>
+
+        <nav class="sheet-pager" aria-label="Section navigation">
+          <button type="button" class="pager-btn pager-prev" data-goto="communication">
+            <span class="pager-dir">Previous section</span>
+            <span class="pager-name">Communication: Reverend Hale &amp; Mary Warren</span>
+          </button>
+          <span></span>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <p>Simon Nitoi, ENG 4U1 Book Club Portfolio on <cite>The Crucible</cite> by Arthur Miller.</p>
+      <p>Submitted December 17, 2026 to Ms. Costa.</p>
     </div>
   </footer>
 
